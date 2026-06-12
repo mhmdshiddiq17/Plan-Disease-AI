@@ -1,0 +1,10 @@
+.venv
+__pycache__
+*.pyc
+.DS_Store
+.env
+uploads
+data/*.db
+dataset
+model/runs
+model/backups

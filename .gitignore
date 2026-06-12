@@ -1,0 +1,61 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+!.env*.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Runtime data and local databases
+*.db
+*.sqlite
+*.sqlite3
+data/
+uploads/
+ml-ai/data/
+ml-ai/uploads/
+ml-ai/dataset/
+
+# Generated ML/training artifacts
+ml-ai/model/runs/
+ml-ai/model/backups/
+
+# Docker/local volumes and backups
+backups/
+*.dump
+*.sql
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo

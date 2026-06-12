@@ -1,0 +1,58 @@
+{
+  "run_id": "20260522T105354Z",
+  "outcome": "rollback",
+  "degradation_tolerance": 0.01,
+  "baseline_metrics": {
+    "tomato_binary": {
+      "loss": 0.2387014627456665,
+      "accuracy": 0.940625011920929,
+      "samples": 320,
+      "classes": [
+        "diseased",
+        "healthy"
+      ]
+    },
+    "plant_classifier": null,
+    "rice_disease": {
+      "loss": 0.9022471308708191,
+      "accuracy": 0.6534482836723328,
+      "samples": 580,
+      "classes": [
+        "Bacterial Leaf Blight",
+        "Brown Spot",
+        "Healthy Rice Leaf",
+        "Leaf Blast",
+        "Leaf scald",
+        "Sheath Blight"
+      ]
+    }
+  },
+  "candidate_metrics": {
+    "tomato_binary": {
+      "loss": 0.23532907664775848,
+      "accuracy": 0.9375,
+      "samples": 320,
+      "classes": [
+        "diseased",
+        "healthy"
+      ]
+    },
+    "plant_classifier": null,
+    "rice_disease": {
+      "loss": 0.9022471308708191,
+      "accuracy": 0.6534482836723328,
+      "samples": 580,
+      "classes": [
+        "Bacterial Leaf Blight",
+        "Brown Spot",
+        "Healthy Rice Leaf",
+        "Leaf Blast",
+        "Leaf scald",
+        "Sheath Blight"
+      ]
+    }
+  },
+  "decisions": [],
+  "backup_dir": "/Users/shiddiq/project/plantdisease/plant-disease-ai/ml-ai/model/backups/20260522T105354Z",
+  "generated_at": "2026-05-22T10:56:22.864639+00:00"
+}

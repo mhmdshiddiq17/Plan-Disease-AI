@@ -1,0 +1,22 @@
+{
+  "class_names": [
+    "Bacterial Leaf Blight",
+    "Brown Spot",
+    "Healthy Rice Leaf",
+    "Leaf Blast",
+    "Leaf scald",
+    "Sheath Blight"
+  ],
+  "class_keys": [
+    "bacterial_leaf_blight",
+    "brown_spot",
+    "healthy_rice_leaf",
+    "leaf_blast",
+    "leaf_scald",
+    "sheath_blight"
+  ],
+  "healthy_class_keys": [
+    "healthy_rice_leaf"
+  ],
+  "generated_at": "2026-05-19T11:01:22.688233+00:00"
+}

@@ -1,0 +1,12 @@
+{
+  "class_keys": [
+    "tomato_disease",
+    "bacterial_leaf_blight",
+    "brown_spot",
+    "leaf_blast"
+  ],
+  "num_classes": 4,
+  "source_data_yaml": "/Users/shiddiq/project/plantdisease/plant-disease-ai/ml-ai/dataset/detector/data.yaml",
+  "source_weights": "/Users/shiddiq/project/plantdisease/plant-disease-ai/ml-ai/model/runs/detect/disease_detector/weights/best.pt",
+  "generated_at": "2026-05-22T10:53:17.665023+00:00"
+}

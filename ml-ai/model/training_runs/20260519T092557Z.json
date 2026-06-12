@@ -1,0 +1,96 @@
+{
+  "run_id": "20260519T092557Z",
+  "outcome": "rollback",
+  "degradation_tolerance": 0.01,
+  "baseline_metrics": {
+    "tomato_binary": {
+      "loss": 0.24467894434928894,
+      "accuracy": 0.9468749761581421,
+      "samples": 320,
+      "classes": [
+        "diseased",
+        "healthy"
+      ]
+    },
+    "plant_classifier": {
+      "loss": 0.0025515311863273382,
+      "accuracy": 1.0,
+      "samples": 640,
+      "classes": [
+        "tomato",
+        "rice"
+      ]
+    },
+    "rice_disease": {
+      "loss": 0.9164044857025146,
+      "accuracy": 0.6499999761581421,
+      "samples": 580,
+      "classes": [
+        "Bacterial Leaf Blight",
+        "Brown Spot",
+        "Healthy Rice Leaf",
+        "Leaf Blast",
+        "Leaf scald",
+        "Sheath Blight"
+      ]
+    }
+  },
+  "candidate_metrics": {
+    "tomato_binary": {
+      "loss": 0.2685183584690094,
+      "accuracy": 0.918749988079071,
+      "samples": 320,
+      "classes": [
+        "diseased",
+        "healthy"
+      ]
+    },
+    "plant_classifier": {
+      "loss": 0.002131987828761339,
+      "accuracy": 1.0,
+      "samples": 640,
+      "classes": [
+        "tomato",
+        "rice"
+      ]
+    },
+    "rice_disease": {
+      "loss": 0.8641224503517151,
+      "accuracy": 0.6620689630508423,
+      "samples": 580,
+      "classes": [
+        "Bacterial Leaf Blight",
+        "Brown Spot",
+        "Healthy Rice Leaf",
+        "Leaf Blast",
+        "Leaf scald",
+        "Sheath Blight"
+      ]
+    }
+  },
+  "decisions": [
+    {
+      "model": "tomato_binary",
+      "baseline_accuracy": 0.9468749761581421,
+      "candidate_accuracy": 0.918749988079071,
+      "delta": -0.028124988079071045,
+      "accepted": false
+    },
+    {
+      "model": "plant_classifier",
+      "baseline_accuracy": 1.0,
+      "candidate_accuracy": 1.0,
+      "delta": 0.0,
+      "accepted": true
+    },
+    {
+      "model": "rice_disease",
+      "baseline_accuracy": 0.6499999761581421,
+      "candidate_accuracy": 0.6620689630508423,
+      "delta": 0.012068986892700195,
+      "accepted": true
+    }
+  ],
+  "backup_dir": "/Users/shiddiq/project/plantdisease/plant-disease-ai/ml-ai/model/backups/20260519T092557Z",
+  "generated_at": "2026-05-19T09:45:44.602908+00:00"
+}

@@ -1,0 +1,66 @@
+services:
+  minio:
+    image: minio/minio:latest
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin}
+    volumes:
+      - minio_data:/data
+    ports:
+      - "${MINIO_BIND:-127.0.0.1:9000}:9000"
+      - "${MINIO_CONSOLE_BIND:-127.0.0.1:9001}:9001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  ml-ai:
+    build:
+      context: ./ml-ai
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./ml-ai/data:/app/data:ro
+      - ./ml-ai/uploads:/app/uploads:ro
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://plantdisease:plantdisease@host.docker.internal:5432/plantdisease}
+      STORAGE_BACKEND: s3
+      S3_ENDPOINT_URL: ${S3_ENDPOINT_URL:-http://minio:9000}
+      S3_BUCKET: ${S3_BUCKET:-plant-disease-uploads}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-minioadmin}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-minioadmin}
+      S3_REGION: ${S3_REGION:-us-east-1}
+      S3_CREATE_BUCKET: "1"
+      SUMOPOD_BASE_URL: ${SUMOPOD_BASE_URL:-https://ai.sumopod.com/v1}
+      SUMOPOD_API_KEY: ${SUMOPOD_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      AI_PLANT_MODEL: ${AI_PLANT_MODEL:-gpt-4o-mini}
+      AI_PLANT_ENABLED: ${AI_PLANT_ENABLED:-1}
+      AI_PLANT_FALLBACK_ON_UNAVAILABLE: ${AI_PLANT_FALLBACK_ON_UNAVAILABLE:-1}
+    ports:
+      - "${ML_API_BIND:-127.0.0.1:8000}:8000"
+    depends_on:
+      minio:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./web
+    restart: unless-stopped
+    environment:
+      ML_API_URL: http://ml-ai:8000
+      ML_PUBLIC_URL: ${ML_PUBLIC_URL:-http://localhost:8000}
+      SUMOPOD_BASE_URL: ${SUMOPOD_BASE_URL:-https://ai.sumopod.com/v1}
+      SUMOPOD_MODEL: ${SUMOPOD_MODEL:-gpt-4o-mini}
+      SUMOPOD_API_KEY: ${SUMOPOD_API_KEY:-}
+    ports:
+      - "${WEB_BIND:-127.0.0.1:4000}:3000"
+    depends_on:
+      - ml-ai
+
+volumes:
+  minio_data:
