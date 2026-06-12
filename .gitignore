@@ -49,6 +49,7 @@ ml-ai/model/backups/
 
 # Docker/local volumes and backups
 backups/
+.git-backups/
 *.dump
 *.sql
 
